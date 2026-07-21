@@ -63,6 +63,7 @@ MARKDOWN_LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 MERMAID_OPEN_RE = re.compile(r"^```mermaid\s*$", re.MULTILINE)
 MERMAID_CLOSE_RE = re.compile(r"^```\s*$", re.MULTILINE)
 INLINE_CODE_RE = re.compile(r"`([^`]+)`")
+WINDOWS_ABSOLUTE_LINK_RE = re.compile(r"^[A-Za-z]:[\\/]")
 
 
 @dataclass
@@ -116,12 +117,22 @@ def _validate_markdown_links(errors: list[ValidationError]) -> None:
             target = match.group(1).strip()
             if not target or target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
-            if target.startswith("/"):
-                resolved = Path(target)
-            else:
-                resolved = (path.parent / target).resolve()
+            if _is_local_absolute_link(target):
+                errors.append(ValidationError(tracked, f"non-portable local Markdown link: {target}"))
+                continue
+            resolved = (path.parent / target).resolve()
             if not resolved.exists():
                 errors.append(ValidationError(tracked, f"broken Markdown link: {target}"))
+
+
+def _is_local_absolute_link(target: str) -> bool:
+    if target.startswith("file://"):
+        return True
+    if WINDOWS_ABSOLUTE_LINK_RE.match(target):
+        return True
+    if target.startswith("/"):
+        return True
+    return False
 
 
 def _validate_mermaid_blocks(errors: list[ValidationError]) -> None:

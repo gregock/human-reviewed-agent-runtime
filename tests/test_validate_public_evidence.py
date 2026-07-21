@@ -94,6 +94,21 @@ class ValidatePublicEvidenceTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("broken Markdown link", result.stdout)
 
+    def test_absolute_local_markdown_link_fails(self) -> None:
+        temp_dir, root = self.make_repo_copy()
+        self.addCleanup(temp_dir.cleanup)
+
+        readme = root / "README.md"
+        target = root / "docs/architecture.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8") + f"\n[Local absolute]({target})\n",
+            encoding="utf-8",
+        )
+
+        result = run_validator(root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("non-portable local Markdown link", result.stdout)
+
     def test_prohibited_runtime_artifact_fails(self) -> None:
         temp_dir, root = self.make_repo_copy()
         self.addCleanup(temp_dir.cleanup)

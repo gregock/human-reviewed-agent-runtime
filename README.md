@@ -53,12 +53,12 @@ Use these labels when reading the repository:
 
 ## Repository Map
 
-- [Architecture](/Users/gregorioescola/code/celeste-os-portfolio/docs/architecture.md) explains the public system shape, evidence classes, and maturity boundary.
-- [Orchestration](/Users/gregorioescola/code/celeste-os-portfolio/docs/orchestration.md) explains routing, evidence status, fail-closed behavior, and the human-review contract.
-- [Safety boundaries](/Users/gregorioescola/code/celeste-os-portfolio/docs/safety-boundaries.md) defines what stays private and which artifacts are prohibited from publication.
-- [Validation](/Users/gregorioescola/code/celeste-os-portfolio/docs/validation.md) separates private-runtime validation from public repository consistency validation.
-- [Claim-evidence matrix](/Users/gregorioescola/code/celeste-os-portfolio/docs/claim-evidence.md) maps major capabilities to public evidence and limitations.
-- [Public proof](/Users/gregorioescola/code/celeste-os-portfolio/public-proof/README.md) indexes the synthetic scenarios and evidence manifest.
+- [Architecture](docs/architecture.md) explains the public system shape, evidence classes, and maturity boundary.
+- [Orchestration](docs/orchestration.md) explains routing, evidence status, fail-closed behavior, and the human-review contract.
+- [Safety boundaries](docs/safety-boundaries.md) defines what stays private and which artifacts are prohibited from publication.
+- [Validation](docs/validation.md) separates private-runtime validation from public repository consistency validation.
+- [Claim-evidence matrix](docs/claim-evidence.md) maps major capabilities to public evidence and limitations.
+- [Public proof](public-proof/README.md) indexes the synthetic scenarios and evidence manifest.
 
 ## Runtime Shape
 
@@ -77,11 +77,11 @@ These responsibilities are documented architecture in this repository. The under
 
 The public evidence package includes:
 
-- [Architecture documents](/Users/gregorioescola/code/celeste-os-portfolio/docs/architecture.md), which are documented architecture.
-- [Orchestration notes](/Users/gregorioescola/code/celeste-os-portfolio/docs/orchestration.md), which combine documented architecture and active design work.
-- [Synthetic scenarios](/Users/gregorioescola/code/celeste-os-portfolio/public-proof/README.md), which are synthetic public illustrations of evidence gating and human review.
-- [Validation notes](/Users/gregorioescola/code/celeste-os-portfolio/docs/validation.md), which define what the public repository validates and what it does not.
-- [Claim-evidence matrix](/Users/gregorioescola/code/celeste-os-portfolio/docs/claim-evidence.md), which keeps capability claims tied to explicit public evidence and limitations.
+- [Architecture documents](docs/architecture.md), which are documented architecture.
+- [Orchestration notes](docs/orchestration.md), which combine documented architecture and active design work.
+- [Synthetic scenarios](public-proof/README.md), which are synthetic public illustrations of evidence gating and human review.
+- [Validation notes](docs/validation.md), which define what the public repository validates and what it does not.
+- [Claim-evidence matrix](docs/claim-evidence.md), which keeps capability claims tied to explicit public evidence and limitations.
 
 ## My Role
 

@@ -18,9 +18,9 @@ The portfolio uses three evidence types:
 
 | Artifact | Type | Demonstrates |
 | --- | --- | --- |
-| [Evidence gating scenario](/Users/gregorioescola/code/celeste-os-portfolio/public-proof/scenarios/evidence-gating.md) | Synthetic public illustration | How the runtime avoids answering when evidence is weak, stale, or missing |
-| [Human review boundary scenario](/Users/gregorioescola/code/celeste-os-portfolio/public-proof/scenarios/human-review-boundary.md) | Synthetic public illustration | How external or sensitive actions are routed to explicit review |
-| [Evidence manifest](/Users/gregorioescola/code/celeste-os-portfolio/public-proof/manifest/evidence-manifest.md) | Manifest | How artifacts are classified, transformed, and checked before publication |
+| [Evidence gating scenario](scenarios/evidence-gating.md) | Synthetic public illustration | How the runtime avoids answering when evidence is weak, stale, or missing |
+| [Human review boundary scenario](scenarios/human-review-boundary.md) | Synthetic public illustration | How external or sensitive actions are routed to explicit review |
+| [Evidence manifest](manifest/evidence-manifest.md) | Manifest | How artifacts are classified, transformed, and checked before publication |
 
 ## Review Standard
 
