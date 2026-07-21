@@ -1,8 +1,6 @@
 # Orchestration
 
-This document describes the public-safe orchestration model for the Human-Reviewed Agent Runtime. It focuses on how a request moves through intent analysis, evidence retrieval, fallback handling, and human review.
-
-The goal is not to make the assistant answer everything. The goal is to make the assistant choose the correct path for the request and make uncertainty visible when the available evidence is not strong enough.
+This document describes the public-safe orchestration model for the Human-Reviewed Agent Runtime. It combines implemented private concepts, documented architecture, and synthetic public illustration. It does not independently validate runtime enforcement.
 
 ## Request Lifecycle
 
@@ -22,7 +20,7 @@ sequenceDiagram
     Policy->>Planner: Provide evidence status and constraints
     Planner-->>Runtime: Answer, clarify, refuse, or prepare action
     Runtime->>Human: Request review when external or sensitive effect exists
-    Human-->>Runtime: Approve, edit, or reject action
+    Human-->>Runtime: Approve, edit, reject, or cancel
     Runtime-->>User: Final response or reviewed action result
 ```
 
@@ -31,26 +29,43 @@ sequenceDiagram
 The public routing model is organized by authority and risk:
 
 1. Identity and channel checks happen first.
-2. System and safety constraints are applied before retrieval or generation.
+2. System and safety constraints apply before retrieval or generation.
 3. Intent analysis determines whether the request is informational, operational, sensitive, current, or action-oriented.
-4. Authoritative sources are preferred when the request depends on private or domain-specific truth.
-5. Current evidence is required when the answer may change over time.
-6. Context memory can provide continuity, but it cannot prove facts or grant permission.
-7. Fallback knowledge is used only when the request is low-risk and does not depend on private, current, or authoritative evidence.
+4. Retrieved authoritative evidence is preferred when the request depends on private or domain-specific truth.
+5. Current evidence is required when the answer may have changed.
+6. Memory or prior conversation can provide continuity, but it cannot prove facts or grant permission.
+7. Fallback knowledge is allowed only when the request is low risk and does not depend on private, current, or authoritative evidence.
 8. Human review is required before sensitive or external actions.
-9. If evidence is missing or weak, the runtime should clarify, refuse, or ask for a better source.
+9. If evidence is missing, stale, weak, or conflicting, the runtime should clarify, refuse, or ask for a better source.
+
+## Evidence-Gating Model
+
+The orchestration model keeps these distinctions explicit:
+
+| Input class | Meaning | Allowed role |
+| --- | --- | --- |
+| Memory or prior conversation | Continuity from earlier interaction | Context only |
+| Retrieved evidence | Material brought in for the current request | Candidate support |
+| Authoritative evidence | Owner-approved or source-of-truth material | Strongest basis for action or answer |
+| Current evidence | Evidence whose freshness matters | Must be current enough for the request |
+| Stale evidence | Previously relevant but no longer current enough | Cannot justify a current-state claim |
+| Sufficient evidence | Enough support for the requested claim or action | May allow answer or reviewed proposal |
+| Insufficient evidence | Missing, weak, or conflicting support | Must block confident answer or action |
+| System suggestion | Draft, reasoning, or recommendation | Never authority by itself |
+
+Synthetic scenarios in this repository illustrate these boundaries. They do not prove runtime enforcement.
 
 ## Decision Matrix
 
-| Request type | Required behavior | Acceptable outcome |
+| Request type | Required behavior | Evidence level in this repository |
 | --- | --- | --- |
-| Stable general question | Use fallback knowledge if low risk | Answer with normal uncertainty |
-| Private or domain-specific question | Retrieve authoritative evidence | Answer only if evidence is sufficient |
-| Current status question | Verify freshness | Answer, ask for current source, or refuse |
-| Memory-based continuity question | Use memory as context | Clarify that memory is not proof |
-| External action request | Prepare for review | Ask for confirmation before action |
-| Sensitive workflow request | Apply policy and review boundary | Refuse, clarify, or escalate to human control |
-| Unsupported request | Avoid fabrication | Explain limitation or ask for needed evidence |
+| Stable general question | Use fallback knowledge if low risk | documented architecture |
+| Private or domain-specific question | Retrieve authoritative evidence | documented architecture |
+| Current status question | Verify freshness | synthetic public illustration plus documented architecture |
+| Memory-based continuity question | Use memory as context only | documented architecture |
+| External action request | Prepare for review | synthetic public illustration plus documented architecture |
+| Sensitive workflow request | Apply policy and review boundary | documented architecture |
+| Unsupported request | Avoid fabrication | documented architecture |
 
 ## Evidence Status
 
@@ -64,11 +79,36 @@ The runtime treats evidence as a decision object, not just text appended to a pr
 | Conflicting | Sources disagree or imply different outcomes | Surface conflict and avoid definitive answer |
 | Missing | No reliable evidence available | Refuse, ask for evidence, or explain gap |
 
+This table is documented architecture. The repository does not independently validate the private decision machinery behind it.
+
+## Human Review Contract
+
+Where supported by the private design and current public documentation, a reviewed action should include:
+
+- proposed action;
+- action version or immutable review snapshot;
+- evidence references;
+- uncertainty or unresolved information;
+- approval scope;
+- approve, edit, reject, or cancel controls;
+- re-approval after material changes;
+- prevention of stale approval reuse;
+- execution result;
+- expected audit record.
+
+Evidence level for this contract:
+
+- implemented in the private runtime: proposed action, evidence references, uncertainty framing, approval scope, approve or reject decision boundary;
+- documented architecture: action version or immutable review snapshot, edit and cancel handling, re-approval after material changes, prevention of stale approval reuse, execution result shape, expected audit record;
+- not independently validated by this repository: all enforcement behavior behind those controls.
+
+This repository documents the contract honestly rather than claiming public proof of every control.
+
 ## Fallback Behavior
 
-Fallback is useful, but it is deliberately constrained.
+Fallback is useful, but deliberately constrained.
 
-The assistant may use fallback reasoning for low-risk explanations, summaries, brainstorming, or stable general knowledge. It should not use fallback knowledge to answer questions about private facts, current facts, account status, operational state, legal or financial commitments, or anything that requires a source of truth.
+The assistant may use fallback reasoning for low-risk explanations, summaries, brainstorming, or stable general knowledge. It should not use fallback knowledge for private facts, current facts, account status, operational state, legal or financial commitments, or any answer that requires a source of truth.
 
 Good fallback behavior:
 
@@ -81,29 +121,14 @@ Good fallback behavior:
 Bad fallback behavior:
 
 - presenting memory as proof;
-- guessing operational status;
+- treating stale evidence as current;
 - inferring permission from previous conversation;
-- producing a polished answer when the evidence layer failed;
+- promoting a draft suggestion to authority;
 - preparing an external action without review.
-
-## Human Review Boundary
-
-The human review boundary is part of orchestration, not an afterthought.
-
-Requests that affect external systems, people, business workflows, records, accounts, publishing, or irreversible state should be routed to review. The runtime can prepare a draft or recommendation, but the operator must remain responsible for approval.
-
-The review boundary should include:
-
-- what the assistant understood;
-- what evidence was used;
-- what uncertainty remains;
-- what action is proposed;
-- what would happen if approved;
-- a clear option to cancel or revise.
 
 ## Synthetic Examples
 
-These examples are intentionally generic. They show orchestration behavior without using private prompts, logs, identities, or business records.
+These examples are synthetic public illustrations, not runtime proof.
 
 | User request | Correct route | Expected behavior |
 | --- | --- | --- |
@@ -121,4 +146,4 @@ When the runtime cannot find enough evidence, the safe behavior is not a vague a
 - state that the evidence is insufficient;
 - refuse the request if answering would require guessing.
 
-This rule is central to the portfolio value of the project. It shows that the assistant is designed as an operational system with traceable boundaries, not as an unconstrained text generator.
+That rule is a documented architecture principle and an implemented private design goal. The public repository validates that the principle is stated consistently and illustrated synthetically, not that every runtime path enforces it.

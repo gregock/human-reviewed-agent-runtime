@@ -1,8 +1,8 @@
 # Public Proof
 
-This folder contains public-safe evidence for the Human-Reviewed Agent Runtime portfolio.
+This folder contains public-safe evidence for the Human-Reviewed Agent Runtime case study.
 
-The purpose of this folder is to make the architecture inspectable without publishing the private runtime, real conversations, memories, logs, credentials, or operational records.
+These artifacts are public evidence for the documentation package, not independent proof of the private runtime. Synthetic scenarios illustrate decision boundaries; they do not validate runtime enforcement.
 
 ## Evidence Types
 
@@ -10,17 +10,17 @@ The portfolio uses three evidence types:
 
 | Type | Description | Publication rule |
 | --- | --- | --- |
-| Synthetic scenario | A fictional example shaped like a real system decision | Must be labeled synthetic |
-| Redacted design note | A private design decision rewritten without sensitive detail | Must remove all identifiers and operational specifics |
-| Validation note | A check that distinguishes implemented behavior from design intent | Must avoid unverifiable claims |
+| Synthetic public illustration | A fictional example shaped like a real system decision | Must be labeled synthetic |
+| Redacted design note | A private design decision rewritten without sensitive detail | Must remove identifiers and operational specifics |
+| Validation note | A public check that distinguishes implemented private behavior from design intent | Must avoid unverifiable claims |
 
 ## Current Artifacts
 
 | Artifact | Type | Demonstrates |
 | --- | --- | --- |
-| [Evidence gating scenario](scenarios/evidence-gating.md) | Synthetic scenario | How the runtime avoids answering when evidence is weak or missing |
-| [Human review boundary scenario](scenarios/human-review-boundary.md) | Synthetic scenario | How external or sensitive actions are routed to explicit review |
-| [Evidence manifest](manifest/evidence-manifest.md) | Manifest | How artifacts are classified, transformed, and verified before publication |
+| [Evidence gating scenario](/Users/gregorioescola/code/celeste-os-portfolio/public-proof/scenarios/evidence-gating.md) | Synthetic public illustration | How the runtime avoids answering when evidence is weak, stale, or missing |
+| [Human review boundary scenario](/Users/gregorioescola/code/celeste-os-portfolio/public-proof/scenarios/human-review-boundary.md) | Synthetic public illustration | How external or sensitive actions are routed to explicit review |
+| [Evidence manifest](/Users/gregorioescola/code/celeste-os-portfolio/public-proof/manifest/evidence-manifest.md) | Manifest | How artifacts are classified, transformed, and checked before publication |
 
 ## Review Standard
 

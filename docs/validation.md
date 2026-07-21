@@ -1,93 +1,93 @@
 # Validation
 
-This document defines how the Human-Reviewed Agent Runtime portfolio should be reviewed before publication. It separates implemented foundations, architectural standards, public-safe evidence, and remaining validation work.
+This document defines how the Human-Reviewed Agent Runtime case study is reviewed before publication. It separates private-runtime validation, public repository consistency validation, synthetic scenario review, and claims that are not independently proven publicly.
+
+## Validation Scope
+
+There are four distinct validation scopes:
+
+1. **Private-runtime validation.** Real implementation work, operational checks, and internal review that remain private.
+2. **Public repository consistency validation.** Checks that this public documentation and evidence package is internally consistent and safety-bounded.
+3. **Synthetic scenario review.** Review of public-safe illustrative scenarios to ensure they are clearly synthetic and aligned with the documented architecture.
+4. **Non-publicly proven properties.** Capabilities that may exist in the private system but are not independently validated by this repository.
 
 ## Review Goal
 
-The goal of validation is to make sure the repository is credible, safe to publish, and honest about maturity.
+The goal is to make the repository credible, safe to publish, and honest about maturity.
 
-This repository should not imply that the private runtime is a finished autonomous platform. It should show that the system has a working assistant foundation and a clear architecture for grounded retrieval, bounded autonomy, and human-reviewed actions.
+This repository should not imply that the private runtime is a finished autonomous platform or that the public artifact proves hidden implementation properties. It should show a real architecture, bounded evidence model, and disciplined public documentation.
 
 ## Claim Status
 
 | Claim | Public status | Validation standard |
 | --- | --- | --- |
-| The runtime is local-first | Supported as an architectural and implementation foundation | Keep details generic; do not publish host paths or operational configuration |
-| The runtime uses controlled ingress | Supported as implementation foundation | Describe as approved-channel handling, not private identity details |
-| The runtime includes routing and retrieval | Supported as implementation foundation | Explain behavior without source excerpts or private data |
-| Memory is treated as continuity, not proof | Supported as design principle and safety standard | Demonstrate with synthetic scenarios |
-| Current facts require fresh evidence | Supported as orchestration standard | Demonstrate with evidence-gating scenario |
-| Sensitive or external actions require review | Supported as bounded-autonomy standard | Demonstrate with human-review scenario |
-| Planning and policy components drive every runtime decision | Do not claim as complete | State that some planning components are still being integrated |
-| The system is production-ready or fully autonomous | Do not claim | Remove or rewrite if found |
+| The runtime is local-first | implemented in the private runtime | Keep details generic; do not publish host paths or configuration |
+| The runtime uses controlled ingress | implemented in the private runtime | Describe approved-channel handling without private identity details |
+| The runtime includes routing and retrieval | implemented in the private runtime | Explain behavior without private data or source excerpts |
+| Memory is treated as continuity, not proof | documented architecture | Demonstrate with synthetic public illustration |
+| Current facts require fresh evidence | documented architecture | Demonstrate with synthetic public illustration |
+| Sensitive or external actions require review | implemented in the private runtime; documented architecture | Explain boundary and illustrate it synthetically |
+| Planning and policy components drive every runtime decision | active design work | Do not present as complete enforcement |
+| Persistence, audit storage, retries, or idempotency are proven publicly | not independently validated by this repository | Remove or qualify any stronger claim |
 
-## Implemented Foundations
+## Private-Runtime Validation
 
-The public portfolio can safely say that the private implementation includes:
+The private system may be validated internally through implementation review, runtime testing, operational checks, or human workflow review. That validation is not published here.
 
-- message handling through a controlled channel;
-- request routing across multiple behavior paths;
-- retrieval of local context and source-backed material;
-- local inference and fallback handling;
-- deterministic guardrails for unsupported or insufficient evidence;
-- documentation of source authority, freshness, and review boundaries.
+This repository may describe those areas only at a public-safe level and only with explicit evidence limits.
 
-These claims should remain high-level. The public repo should not expose private filenames, runtime paths, account identifiers, logs, credentials, or raw source excerpts.
+## Public Repository Consistency Validation
 
-## Active Work
+The public repository validates:
 
-The portfolio should be explicit that some components are still evolving:
+- required documentation, manifest entries, diagrams, and scenarios exist;
+- internal Markdown links resolve;
+- Mermaid blocks are properly closed;
+- synthetic scenarios are explicitly marked synthetic;
+- required repository classification and boundary statements are present;
+- the claim-evidence matrix uses recognized status categories;
+- prohibited tracked runtime artifacts are absent.
 
-- planning and policy classification are being integrated into the active decision path;
-- evidence evaluation should continue moving from heuristic handling toward more explicit decision objects;
-- public proof should remain synthetic or redacted until each artifact passes the publication checklist;
-- behavior claims should be updated only when implementation and review evidence support them.
+The canonical command is:
 
-## Public Evidence Coverage
+```bash
+python -m scripts.check
+```
 
-| Behavior | Current public artifact | Coverage |
-| --- | --- | --- |
-| Evidence gating | `public-proof/scenarios/evidence-gating.md` | Synthetic scenario shows fail-closed behavior when current evidence is missing |
-| Human review boundary | `public-proof/scenarios/human-review-boundary.md` | Synthetic scenario shows approval before external action |
-| Publication safety | `docs/safety-boundaries.md` | Policy defines exclusions, redaction, claim discipline, and pre-publication checks |
-| Architecture overview | `docs/architecture.md` | Diagram and component model explain the public system shape |
-| Orchestration model | `docs/orchestration.md` | Lifecycle, routing order, decision matrix, fallback, and fail-closed behavior |
+## Synthetic Scenario Review
 
-## Pre-Publish Checks
+Synthetic scenarios are reviewed for:
 
-Before committing or publishing, run a formatting check and a repository-wide content review for unfinished markers, secrets, credentials, private identifiers, local paths, logs, backups, and runtime data.
+- clear synthetic labeling;
+- alignment with documented architecture;
+- explicit distinction between memory, retrieved evidence, and authority;
+- explicit distinction between current and stale evidence;
+- explicit limitation that the scenario illustrates behavior but does not prove runtime enforcement;
+- absence of real prompts, logs, identifiers, contacts, credentials, or runtime outputs.
 
-Safety-policy references to excluded material are acceptable. Real exposed values are not.
+## What Is Not Independently Proven Publicly
 
-Also review:
+This repository does not independently prove:
 
-- every internal Markdown link resolves;
-- every public scenario is labeled synthetic unless it is a redacted design note;
-- every strong claim has either a public artifact or a maturity note;
-- no private source material is copied directly;
-- no operational status is presented as current unless it is intentionally public and verified.
+- persistent state;
+- event or audit history;
+- executable approval enforcement;
+- retry or idempotency behavior;
+- bounded tool execution;
+- model-provider isolation;
+- production security properties.
+
+Those claims must stay qualified even when they reflect real private design or implementation.
 
 ## Recruiter Review Standard
 
-A recruiter or technical reviewer should be able to understand:
+A reviewer should be able to understand:
 
 - what problem the runtime solves;
-- why the architecture is more disciplined than a simple chatbot;
-- where evidence, memory, fallback, and human review fit into the system;
-- which behaviors are implemented foundations;
-- which behaviors are architectural standards still being integrated;
-- why the public repository is intentionally curated rather than a deployable copy.
+- why evidence, freshness, and review boundaries matter;
+- how the system distinguishes memory, evidence, and authority;
+- which claims describe implemented private foundations;
+- which claims are documented architecture or active design work;
+- what the public repository validates on its own.
 
-If a reviewer cannot understand those points from the README and docs, the portfolio needs more clarification before publication.
-
-## Residual Risks
-
-The main residual risks are:
-
-- overstating maturity by describing intended policy behavior as fully implemented behavior;
-- including too much private operational shape in examples;
-- publishing evidence without enough transformation context;
-- leaving the repository as documentation-only without enough public proof artifacts;
-- using the project name or language in a way that implies an operating system or autonomous platform.
-
-The current mitigation is to keep the public title focused on the actual value: human-reviewed agent runtime architecture.
+If the repository does not make those points clear, it needs more work before publication.

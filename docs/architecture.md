@@ -1,19 +1,19 @@
 # Architecture
 
-This document describes the public-safe architecture of the Human-Reviewed Agent Runtime. It explains the system shape without exposing private source code, operational data, credentials, host paths, logs, or personal context.
+This document describes the public-safe architecture of the Human-Reviewed Agent Runtime. It is documented architecture for a private system, not a runnable copy of that system.
 
 ## Architectural Goal
 
-The runtime is built around one constraint: an assistant should not treat a fluent response as sufficient evidence.
+The core design constraint is simple: the assistant should not treat a fluent response as sufficient evidence.
 
-The architecture separates four concerns that are often blended together in simple chatbot implementations:
+The architecture separates four concerns that are often blurred together in lightweight chatbot implementations:
 
 - conversation handling;
 - policy and intent analysis;
 - evidence retrieval and freshness assessment;
 - response or action planning under human control.
 
-That separation makes the system easier to audit. Each stage can be inspected for what it is allowed to know, which sources it can use, and what it must do when evidence is missing.
+That separation is a documented architecture choice. Parts of it are implemented in the private runtime, while other parts remain active design work or are not published here.
 
 ## Public System View
 
@@ -24,7 +24,7 @@ flowchart TD
     C --> D["Capability router"]
 
     D --> E["Authoritative sources"]
-    D --> F["Context and memory"]
+    D --> F["Context memory"]
     D --> G["Fallback knowledge"]
     D --> H["Tool or action request"]
 
@@ -45,69 +45,76 @@ flowchart TD
 
 ## Main Components
 
-**Ingress and identity gate.** Receives messages from an approved channel and rejects unsupported or unauthorized entry points before any deeper processing happens.
+**Ingress and identity gate.** Documented architecture. Receives messages from an approved channel and rejects unsupported or unauthorized entry points before deeper processing.
 
-**Intent and policy analysis.** Classifies the request according to risk, required source type, freshness needs, and whether a human confirmation boundary is required.
+**Intent and policy analysis.** Documented architecture with active design work. Classifies risk, evidence needs, freshness requirements, and whether review is required.
 
-**Capability router.** Sends the request to the appropriate internal path: retrieval, deterministic handling, fallback response, or action preparation.
+**Capability router.** Implemented in the private runtime at a high level. Sends requests toward retrieval, deterministic handling, fallback response, or action preparation.
 
-**Evidence retrieval.** Collects candidate context from permitted sources. The runtime treats sources differently depending on authority, freshness, and relevance.
+**Evidence retrieval.** Implemented in the private runtime at a high level. Collects candidate context from permitted sources and treats source classes differently by authority and freshness.
 
-**Evidence assessment.** Decides whether the available context is enough to answer. This stage should detect missing evidence, stale context, weak matches, and unsupported assumptions.
+**Evidence assessment.** Documented architecture and active design work. Decides whether available context is sufficient, stale, conflicting, weak, or missing.
 
-**Response planning.** Chooses between answering, asking a clarifying question, refusing, or preparing a human-reviewed action.
+**Response planning.** Documented architecture and active design work. Chooses between answering, clarifying, refusing, or preparing a reviewed action.
 
-**Human review boundary.** Prevents the assistant from directly executing sensitive or external actions without explicit control by the operator.
+**Human review boundary.** Implemented in the private runtime as a real workflow concept. This repository documents the boundary but does not independently validate every enforcement path.
 
 ## Evidence Classes
 
-The public portfolio uses these source categories to explain behavior without exposing private data:
+The public case study uses these source categories:
 
-| Evidence class | Purpose | Runtime treatment |
-| --- | --- | --- |
-| Authoritative source | Stable or owner-approved source of truth | Highest priority when relevant and current |
-| Current evidence | Information that can change over time | Requires freshness checks before use |
-| Context memory | Continuity from prior interactions | Useful for context, not proof |
-| Fallback knowledge | General reasoning or model knowledge | Lowest authority for private or current claims |
-| Missing evidence | No reliable source available | Should trigger clarification, refusal, or evidence request |
+| Evidence class | Purpose | Runtime treatment | Evidence level |
+| --- | --- | --- | --- |
+| Authoritative evidence | Stable or owner-approved source of truth | Highest priority when relevant and current | documented architecture |
+| Retrieved current evidence | Information that can change over time | Requires freshness checks before use | documented architecture |
+| Memory or prior conversation | Continuity from prior interactions | Useful for context, not proof or permission | documented architecture |
+| Fallback knowledge | General reasoning or model knowledge | Lowest authority for private or current claims | documented architecture |
+| Missing or insufficient evidence | No reliable source available | Clarify, refuse, or request evidence | documented architecture |
 
 ## Control Model
 
-The system is designed for bounded autonomy:
+The documented control model is bounded autonomy:
 
-- The assistant can classify, retrieve, summarize, draft, and recommend.
-- It can surface uncertainty instead of hiding it.
-- It can prepare an action proposal for review.
-- It should not silently perform sensitive or external actions.
-- It should not infer permission from memory or conversational confidence.
+- the assistant can classify, retrieve, summarize, draft, and recommend;
+- it can surface uncertainty instead of hiding it;
+- it can prepare an action proposal for review;
+- it should not silently perform sensitive or external actions;
+- it should not infer permission from memory or conversational confidence.
 
-This control model is especially important for workflows involving accounts, operational systems, private records, or anything that could affect another person or business process.
+This repository documents that model and illustrates it synthetically. It does not independently validate executable approval enforcement, bounded tool execution, or production security properties.
 
 ## Failure Modes Addressed
 
-The architecture is designed to reduce these common assistant failures:
+The architecture is designed to reduce these common failures:
 
-- Confident answers based on stale or missing evidence.
-- Treating conversational memory as an authoritative source.
-- Mixing private operational data into public documentation.
-- Executing or preparing risky actions without review.
-- Hiding uncertainty behind polished language.
-- Blurring the line between implemented behavior and design intent.
+- confident answers based on stale or missing evidence;
+- treating memory or prior conversation as authoritative evidence;
+- presenting system suggestions as system authority;
+- executing or preparing risky actions without review;
+- hiding uncertainty behind polished language;
+- blurring the line between implemented private behavior and public design intent.
 
 ## Implementation Maturity
 
-The private runtime has a working assistant foundation with message handling, routing, retrieval, local inference, deterministic fallbacks, and operational guardrails.
+The private runtime includes a working assistant foundation with message handling, routing, retrieval, local inference, deterministic fallbacks, and operational guardrails.
 
-Some planning and policy components are still being integrated into the active decision path. For that reason, this portfolio describes both implemented foundations and architectural direction, and it avoids presenting the system as a finished autonomous platform.
+Some planning and policy components remain active design work as they are integrated more directly into the decision path. This repository therefore mixes:
+
+- implemented in the private runtime;
+- documented architecture;
+- synthetic public illustration;
+- active design work.
+
+It does not independently validate those private-runtime claims.
 
 ## Public-Safe Boundary
 
 This document intentionally excludes:
 
 - real user messages or private memories;
-- credentials, tokens, environment variables, hostnames, local paths, and runtime logs;
+- credentials, tokens, environment values, hostnames, local paths, and runtime logs;
 - business-sensitive source material;
-- private tool execution details;
-- implementation-specific identifiers that are not necessary to understand the architecture.
+- event storage, audit history, or persistence internals;
+- private tool or model-provider integration details.
 
-Public artifacts should preserve the engineering substance of the system while removing anything that could expose the private runtime or the people and operations connected to it.
+The goal is to preserve the engineering substance of the design while keeping the deployable runtime private.

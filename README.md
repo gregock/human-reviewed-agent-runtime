@@ -1,86 +1,118 @@
 # Human-Reviewed Agent Runtime
 
-A public-safe architecture case study for local-first, evidence-grounded, human-reviewed agent workflows.
+`A public-safe architecture and system-design case study, not a runnable copy of the private runtime.`
 
-This repository presents the public portfolio edition of a private assistant runtime. It is designed to show the engineering decisions behind a practical agent system without exposing private data, operational credentials, personal context, or business-specific runtime material.
+This repository documents selected design principles, orchestration boundaries, and synthetic review scenarios derived from a private system called Celeste OS. It is a public portfolio artifact, not an independently deployable or independently validating copy of the private runtime.
+
+## Repository Classification
+
+This repository is intentionally limited to:
+
+- documented architecture;
+- synthetic public illustration;
+- active design work;
+- public consistency validation for the published artifact.
+
+It does not independently reproduce or validate:
+
+- persistent state;
+- event or audit storage;
+- executable approval enforcement;
+- tool integrations;
+- model-provider integrations;
+- retry or idempotency controls;
+- production security properties.
+
+Where the private system implements a capability, this repository describes that capability at a public-safe level. Where the public repository only illustrates or documents a capability, the evidence level is stated explicitly.
 
 ## Problem
 
-Useful assistants need more than a chat interface. In real workflows, they must separate memory from evidence, route requests through bounded capabilities, avoid acting on stale or unsupported context, and keep humans in control before external actions happen.
+Useful assistants need more than fluent answers. In real workflows they must separate memory from evidence, prefer authoritative sources, recognize when information is stale or insufficient, and stop for human review before actions that could affect people, accounts, or external systems.
 
-This project focuses on that operating layer: how an assistant decides what it knows, what it needs to verify, what it is allowed to do, and when it should refuse or ask for review.
+This case study focuses on that operating layer: how an assistant decides what it knows, what it needs to verify, what it is allowed to propose, and when it must fail closed.
 
-## What This Demonstrates
+## What This Repository Validates
 
-- Local-first assistant architecture for private operational workflows.
-- Evidence-aware routing that distinguishes authoritative sources, memory, fallback knowledge, and missing evidence.
-- Bounded autonomy with human review before sensitive or external actions.
-- Retrieval rules that treat freshness, ownership, and source authority as part of the answer path.
-- Fail-closed behavior when current or authoritative evidence is unavailable.
-- Public-safe documentation practices for presenting private systems without leaking sensitive implementation details.
+- The public documentation package is internally consistent.
+- Synthetic scenarios are labeled and bounded as synthetic public illustrations.
+- Manifest references, Markdown links, and Mermaid blocks are checked.
+- Claim-status language stays within recognized public evidence categories.
+- Prohibited tracked runtime artifacts are absent from the public repository.
+
+It does not validate the private runtime itself.
+
+## Evidence Levels
+
+Use these labels when reading the repository:
+
+- `implemented in the private runtime`: described from the real private system, but not reproduced here.
+- `documented architecture`: a public design statement about system shape or intended control flow.
+- `synthetic public illustration`: a fictionalized scenario that demonstrates a decision boundary.
+- `active design work`: an area still being refined or integrated in the private system.
+- `not independently validated by this repository`: a claim this repository does not prove on its own.
 
 ## Repository Map
 
-Start here:
-
-- [Architecture](docs/architecture.md) explains the public system shape, components, evidence classes, and maturity boundary.
-- [Orchestration](docs/orchestration.md) explains request routing, evidence status, fallback behavior, and human review.
-- [Safety boundaries](docs/safety-boundaries.md) defines what must stay private and how public artifacts are redacted.
-- [Validation](docs/validation.md) separates implemented foundations from architectural standards and active work.
-- [Public proof](public-proof/README.md) indexes the synthetic scenarios and evidence manifest.
+- [Architecture](/Users/gregorioescola/code/celeste-os-portfolio/docs/architecture.md) explains the public system shape, evidence classes, and maturity boundary.
+- [Orchestration](/Users/gregorioescola/code/celeste-os-portfolio/docs/orchestration.md) explains routing, evidence status, fail-closed behavior, and the human-review contract.
+- [Safety boundaries](/Users/gregorioescola/code/celeste-os-portfolio/docs/safety-boundaries.md) defines what stays private and which artifacts are prohibited from publication.
+- [Validation](/Users/gregorioescola/code/celeste-os-portfolio/docs/validation.md) separates private-runtime validation from public repository consistency validation.
+- [Claim-evidence matrix](/Users/gregorioescola/code/celeste-os-portfolio/docs/claim-evidence.md) maps major capabilities to public evidence and limitations.
+- [Public proof](/Users/gregorioescola/code/celeste-os-portfolio/public-proof/README.md) indexes the synthetic scenarios and evidence manifest.
 
 ## Runtime Shape
 
-At a public-safe level, the runtime is organized around these responsibilities:
+At a public-safe level, the documented architecture is organized around these responsibilities:
 
 1. Controlled message ingress receives a request from an approved channel.
 2. Intent and policy analysis classifies the request, expected evidence, and risk level.
 3. Retrieval gathers candidate context from permitted sources.
 4. Evidence assessment decides whether the available context is sufficient, stale, conflicting, or missing.
-5. Response planning chooses between answering, asking a clarification, refusing, or preparing a reviewed action.
+5. Response planning chooses between answering, clarifying, refusing, or preparing a reviewed action.
 6. Human review remains the boundary for actions that affect external systems or sensitive workflows.
 
-The private implementation includes a working assistant foundation with message handling, routing, retrieval, local inference, fallback behavior, and operational guardrails. Some planning components are still being integrated into the active decision path, so this portfolio presents the architecture honestly as an evolving system rather than a finished autonomous platform.
-
-## Design Principles
-
-**Evidence before inference.** The assistant should not treat plausible language as proof. When a request depends on current, private, or authoritative information, the runtime must look for grounded evidence before answering.
-
-**Memory is continuity, not truth.** Long-term context can help preserve continuity, but it should not outrank source-backed evidence or become an implicit permission system.
-
-**Autonomy stays bounded.** The system can prepare, classify, retrieve, draft, and recommend. Actions that affect people, accounts, business operations, or external tools require explicit human control.
-
-**Freshness matters.** Some answers degrade quickly. The runtime should treat current facts, operational status, and changing external information differently from stable background knowledge.
-
-**Failure should be explicit.** When evidence is missing or insufficient, the assistant should say so instead of inventing a confident answer.
+These responsibilities are documented architecture in this repository. The underlying private system implements parts of this model, but the deployable runtime remains private and is not independently validated here.
 
 ## Public Evidence
 
-The public evidence set is built from curated, public-safe artifacts that demonstrate the system:
+The public evidence package includes:
 
-- [Architecture documents](docs/architecture.md) with private details removed.
-- [Orchestration notes](docs/orchestration.md) that explain routing, evidence status, fallback, and review boundaries.
-- [Synthetic scenarios](public-proof/README.md) that show evidence gating and human review without using real prompts, tokens, logs, or operational context.
-- [Validation notes](docs/validation.md) that distinguish implemented behavior from design intent and active work.
+- [Architecture documents](/Users/gregorioescola/code/celeste-os-portfolio/docs/architecture.md), which are documented architecture.
+- [Orchestration notes](/Users/gregorioescola/code/celeste-os-portfolio/docs/orchestration.md), which combine documented architecture and active design work.
+- [Synthetic scenarios](/Users/gregorioescola/code/celeste-os-portfolio/public-proof/README.md), which are synthetic public illustrations of evidence gating and human review.
+- [Validation notes](/Users/gregorioescola/code/celeste-os-portfolio/docs/validation.md), which define what the public repository validates and what it does not.
+- [Claim-evidence matrix](/Users/gregorioescola/code/celeste-os-portfolio/docs/claim-evidence.md), which keeps capability claims tied to explicit public evidence and limitations.
+
+## My Role
+
+I designed and developed the underlying workflow concepts, orchestration boundaries, evidence handling approach, human-review process, safety rules, and validation model for the private system that this case study is derived from.
+
+The deployable implementation remains private. This repository is the public-safe architecture and evidence package for that work.
+
+## AI-Assisted Development
+
+I use AI for architecture exploration, implementation support, debugging, validation design, documentation, and iteration.
+
+I remain responsible for:
+
+- requirements;
+- architecture;
+- authority boundaries;
+- safety decisions;
+- validation;
+- public and private boundary decisions;
+- accepting or rejecting generated changes.
 
 ## What Is Not Included
 
-This is not a clone, fork, or deployable copy of the private runtime. It does not include:
+This repository does not include:
 
-- Secrets, tokens, credentials, environment files, or production configuration.
-- Private conversations, memories, personal records, logs, backups, or raw runtime outputs.
-- Business-sensitive data, client information, operational identifiers, or host-specific paths.
-- Automation code that could expose private workflows or security boundaries.
-
-## Portfolio Relevance
-
-This project is intended to show applied systems engineering work in AI-assisted operations:
-
-- designing practical agent workflows instead of generic demos;
-- translating messy real-world requirements into explicit runtime boundaries;
-- building with privacy, traceability, and review as first-class constraints;
-- documenting a private system in a way that is credible, inspectable, and safe to publish.
+- secrets, tokens, credentials, or environment files;
+- private conversations, memories, logs, backups, or raw runtime outputs;
+- databases, execution histories, exports, dumps, or session artifacts;
+- private tool integrations or model-provider integrations;
+- runnable enforcement for approval boundaries, retries, idempotency, or audit storage.
 
 ## Source Boundary
 
-The private source repository remains the operational source of truth. This public repository is a curated portfolio artifact. Every public claim should be traceable to private implementation, private documentation, or intentionally synthetic examples, but only after redaction and safety review.
+The private source repository remains the operational source of truth. Every public claim here should resolve to one of four things: documented private implementation, documented architecture, synthetic public illustration, or an explicit active-work note. If a claim cannot be stated honestly at one of those evidence levels, it should not appear in this repository.

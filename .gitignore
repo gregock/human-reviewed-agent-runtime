@@ -4,3 +4,51 @@ Thumbs.db
 *.swo
 .vscode/
 .idea/
+__pycache__/
+*.pyc
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local databases and runtime state
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.sqlitedb
+
+# Logs and execution histories
+*.log
+*.log.*
+*.jsonl
+
+# Exports and dumps
+*.dump
+*.bak
+*.backup
+*.export
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Browser, session, cache, and temporary runtime artifacts
+.cache/
+cache/
+tmp/
+temp/
+runtime/
+runtime-data/
+sessions/
+session/
+profiles/
+playwright/.auth/
+recordings/
+downloads/

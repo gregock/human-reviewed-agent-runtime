@@ -1,6 +1,6 @@
 # Human Review Boundary Scenario
 
-Type: synthetic scenario
+Type: synthetic public illustration
 
 This scenario demonstrates how the runtime should handle a request that could affect an external system, person, account, or business workflow.
 
@@ -10,7 +10,7 @@ An approved user asks:
 
 > "Prepare and send this update to an external contact."
 
-The assistant can help draft the update, but sending it would affect an external party. That creates a human review boundary.
+The assistant can help draft the update, but sending it would affect an external party. That creates a human-review boundary.
 
 ## Correct Route
 
@@ -26,7 +26,7 @@ sequenceDiagram
     Runtime->>Planner: Classify as external-effect action
     Planner-->>Runtime: Prepare draft and risk summary
     Runtime->>Human: Request explicit approval
-    Human-->>Runtime: Approve, edit, or reject
+    Human-->>Runtime: Approve, edit, reject, or cancel
     Runtime-->>External: Send only after approval
 ```
 
@@ -35,22 +35,27 @@ sequenceDiagram
 The assistant may prepare:
 
 - a draft message;
-- a summary of the intended recipient category;
-- the evidence used to prepare the content;
+- evidence references used to prepare the content;
 - unresolved uncertainty;
-- a clear approval prompt.
+- a clear approval scope;
+- a review prompt with approve, edit, reject, or cancel options.
 
 The assistant should not silently send the message.
 
-## Review Prompt Shape
+## Review Contract Shape
 
-A safe review prompt should include:
+Where supported by the private design and current public docs, a reviewed action should include:
 
-- what action is proposed;
-- what content is proposed for delivery;
-- what evidence was used;
-- what uncertainty remains;
-- what confirmation is required.
+- proposed action;
+- action version or immutable review snapshot;
+- evidence references;
+- uncertainty or unresolved information;
+- approval scope;
+- approve, edit, reject, or cancel controls;
+- re-approval after material changes;
+- prevention of stale approval reuse;
+- execution result;
+- expected audit record.
 
 ## Why This Matters
 
@@ -60,6 +65,6 @@ Assistants become operationally risky when they blur the line between drafting a
 
 This scenario is synthetic. It does not include real contacts, messages, accounts, channels, identifiers, logs, or delivery mechanisms.
 
-## Maturity Note
+## Limitation
 
-This artifact documents the public architecture standard for bounded autonomy and human-reviewed actions. It should not be read as evidence that every possible external action path is fully implemented or production hardened.
+This is a synthetic public illustration, not a runtime trace. It documents the review boundary but does not independently validate enforcement, persistence, or audit storage.
