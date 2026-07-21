@@ -48,6 +48,69 @@ class ValidatePublicEvidenceTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
         self.assertIn("Public evidence validation passed", result.stdout)
 
+    def test_missing_public_validation_heading_fails(self) -> None:
+        temp_dir, root = self.make_repo_copy()
+        self.addCleanup(temp_dir.cleanup)
+
+        readme = root / "README.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8").replace("## Public Validation\n\n", "", 1),
+            encoding="utf-8",
+        )
+
+        result = run_validator(root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("README.md", result.stdout)
+        self.assertIn("missing required Public Validation section heading", result.stdout)
+
+    def test_missing_readme_validation_command_fails(self) -> None:
+        temp_dir, root = self.make_repo_copy()
+        self.addCleanup(temp_dir.cleanup)
+
+        readme = root / "README.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8").replace("python -m scripts.check", "python -m scripts.missing", 1),
+            encoding="utf-8",
+        )
+
+        result = run_validator(root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("README.md", result.stdout)
+        self.assertIn("missing canonical validation command", result.stdout)
+
+    def test_validation_doc_command_without_readme_command_still_fails(self) -> None:
+        temp_dir, root = self.make_repo_copy()
+        self.addCleanup(temp_dir.cleanup)
+
+        readme = root / "README.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8").replace("python -m scripts.check", "python -m scripts.missing", 1),
+            encoding="utf-8",
+        )
+
+        validation_doc = root / "docs/validation.md"
+        self.assertIn("python -m scripts.check", validation_doc.read_text(encoding="utf-8"))
+
+        result = run_validator(root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("README.md", result.stdout)
+        self.assertIn("missing canonical validation command", result.stdout)
+
+    def test_missing_private_runtime_boundary_statement_fails(self) -> None:
+        temp_dir, root = self.make_repo_copy()
+        self.addCleanup(temp_dir.cleanup)
+
+        readme = root / "README.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8").replace("It does not validate the private runtime itself.\n", "", 1),
+            encoding="utf-8",
+        )
+
+        result = run_validator(root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("README.md", result.stdout)
+        self.assertIn("missing explicit public validation boundary statement", result.stdout)
+
     def test_missing_manifest_reference_fails(self) -> None:
         temp_dir, root = self.make_repo_copy()
         self.addCleanup(temp_dir.cleanup)

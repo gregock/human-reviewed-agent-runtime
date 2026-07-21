@@ -39,6 +39,7 @@ REQUIRED_README_STATEMENT = (
 )
 REQUIRED_BOUNDARY_STATEMENT = "It does not validate the private runtime itself."
 REQUIRED_VALIDATION_COMMAND = "python -m scripts.check"
+REQUIRED_PUBLIC_VALIDATION_HEADING = "## Public Validation"
 
 PROHIBITED_PATTERNS = (
     ".env",
@@ -99,6 +100,10 @@ def _validate_readme(errors: list[ValidationError]) -> None:
         errors.append(ValidationError("README.md", "missing required repository classification statement"))
     if REQUIRED_BOUNDARY_STATEMENT not in readme:
         errors.append(ValidationError("README.md", "missing explicit public validation boundary statement"))
+    if REQUIRED_PUBLIC_VALIDATION_HEADING not in readme:
+        errors.append(ValidationError("README.md", "missing required Public Validation section heading"))
+    if REQUIRED_VALIDATION_COMMAND not in readme:
+        errors.append(ValidationError("README.md", "missing canonical validation command"))
 
 
 def _validate_validation_doc(errors: list[ValidationError]) -> None:

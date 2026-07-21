@@ -41,6 +41,18 @@ This case study focuses on that operating layer: how an assistant decides what i
 
 It does not validate the private runtime itself.
 
+## Public Validation
+
+Run the canonical public validation command:
+
+```bash
+python -m scripts.check
+```
+
+This runs the public repository unittest suite and the public evidence-package validator. It verifies the published documentation, synthetic scenarios, manifest references, claim-status language, Markdown links, diagrams, and tracked-artifact boundaries.
+
+It does not validate or reproduce the private runtime, private persistence, executable approval enforcement, integrations, or production security or operational behavior.
+
 ## Evidence Levels
 
 Use these labels when reading the repository:
