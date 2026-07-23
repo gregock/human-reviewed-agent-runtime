@@ -128,3 +128,7 @@ This repository does not include:
 ## Source Boundary
 
 The private source repository remains the operational source of truth. Every public claim here should resolve to one of four things: documented private implementation, documented architecture, synthetic public illustration, or an explicit active-work note. If a claim cannot be stated honestly at one of those evidence levels, it should not appear in this repository.
+
+## License
+
+This repository is available for portfolio review and professional evaluation under the [Portfolio Evaluation License](LICENSE). It is not open source and may not be used in production, redistributed, or incorporated into another project without prior written permission.
